@@ -1,6 +1,5 @@
 const STORAGE_KEY = "pos_cart_items";
 
-// ആദ്യം localStorage-ൽ സേവ് ചെയ്ത ഡാറ്റയുണ്ടോ എന്ന് നോക്കുന്നു; ഇല്ലെങ്കിൽ []
 let items = loadFromStorage();
 
 function loadFromStorage() {
@@ -21,6 +20,10 @@ export function loadCart() {
   return items;
 }
 
+export function getItems() {
+  return items;
+}
+
 export function clearCart() {
   items = [];
   localStorage.removeItem(STORAGE_KEY);
@@ -29,7 +32,20 @@ export function clearCart() {
 export function addItem(name, price, qty = 1) {
   const lineTotal = price * qty;
   items.push({ name, price, qty, lineTotal });
-  saveCart(); // ഓരോ ഐറ്റം ചേർക്കുമ്പോഴും സേവ് ചെയ്യുന്നു
+  saveCart();
+}
+
+export function updateItem(index, name, price, qty) {
+  if (index < 0 || index >= items.length) return;
+  const lineTotal = price * qty;
+  items[index] = { name, price, qty, lineTotal };
+  saveCart();
+}
+
+export function removeItem(index) {
+  if (index < 0 || index >= items.length) return;
+  items.splice(index, 1);
+  saveCart();
 }
 
 export function calculateTotal() {
