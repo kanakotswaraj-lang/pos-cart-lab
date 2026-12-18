@@ -7,6 +7,14 @@
 </head>
 <body>
   <h3>POS Cart Module Test</h3>
+
+  <form id="addItemForm">
+    <input type="text" id="itemName" placeholder="സാധനത്തിന്റെ പേര്" required />
+    <input type="number" id="itemPrice" placeholder="വില (₹)" min="1" required />
+    <input type="number" id="itemQty" placeholder="എണ്ണം" min="1" value="1" required />
+    <button type="submit">ചേർക്കുക</button>
+  </form>
+
   <pre id="billOutput"></pre>
   <button id="clearBtn">ബിൽ ക്ലിയർ ചെയ്യുക</button>
 
