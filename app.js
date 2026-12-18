@@ -1,8 +1,16 @@
-import { addItem, exportReceipt, loadCart } from "./cart.js";
+import { addItem, exportReceipt, loadCart, clearCart } from "./cart.js";
+
+const outputEl = document.getElementById("billOutput");
+const clearBtn = document.getElementById("clearBtn");
+
+function renderBill() {
+  if (outputEl) {
+    outputEl.textContent = exportReceipt();
+  }
+}
 
 const existingItems = loadCart();
 
-// ആദ്യമായി തുറക്കുമ്പോൾ കാർട്ട് ഒഴിഞ്ഞിരിക്കുകയാണെങ്കിൽ മാത്രം സാമ്പിൾ ഐറ്റംസ് ചേർക്കുന്നു
 if (existingItems.length === 0) {
   addItem("ചായ", 15, 2);
   addItem("ബൺ", 10, 3);
@@ -10,7 +18,11 @@ if (existingItems.length === 0) {
   addItem("ദോശ", 10, 3);
 }
 
-const outputEl = document.getElementById("billOutput");
-if (outputEl) {
-  outputEl.textContent = exportReceipt();
+renderBill();
+
+if (clearBtn) {
+  clearBtn.addEventListener("click", () => {
+    clearCart();
+    renderBill();
+  });
 }
