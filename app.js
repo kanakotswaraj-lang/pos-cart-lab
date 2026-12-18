@@ -90,7 +90,7 @@ if (formEl) {
     addItem(name, price, qty);
     renderCart();
     formEl.reset();
-    if (qtyInput) qtyInput.value = "1";
+    
   });
 }
 
