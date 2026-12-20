@@ -6,7 +6,7 @@ import {
   getItems,
   loadCart,
   clearCart,
-  exportReceipt, 
+  exportReceipt(), 
 } from "./cart.js";
 
 const cartListEl = document.getElementById("cartList");
@@ -27,6 +27,29 @@ function renderCart() {
     totalOutputEl.textContent = "";
     return;
   }
+  
+const SHOP_NAME = "എന്റെ കട"; // ഇവിടെ നിങ്ങളുടെ കടയുടെ പേര് നൽകുക
+
+export function exportReceipt() {
+  if (items.length === 0) {
+    return "കാർട്ടിൽ സാധനങ്ങളൊന്നുമില്ല.";
+  }
+
+  const today = new Date().toLocaleDateString("en-GB"); // DD-MM-YYYY
+  const lines = items.map(
+    (item) => `${item.name} (${item.qty} x ₹${item.price}) = ₹${item.lineTotal}`
+  );
+  const grandTotal = calculateTotal();
+
+  return [
+    SHOP_NAME,
+    `തീയതി: ${today}`,
+    "-------------------",
+    ...lines,
+    "-------------------",
+    `ആകെ തുക: ₹${grandTotal}`,
+  ].join("\n");
+}
 
   cartListEl.innerHTML = "";
 
@@ -106,7 +129,11 @@ const phoneInput = document.getElementById("customerPhone");
 const sendToPhoneBtn = document.getElementById("sendToPhoneBtn");
 
 function normalizeIndianPhone(rawPhone) {
-  const digits = (rawPhone || "").replace(/\D/g, "");
+  let digits = (rawPhone || "").replace(/\D/g, "");
+
+  // മുന്നിലെ 0 (അല്ലെങ്കിൽ 00) ഒഴിവാക്കുക
+  digits = digits.replace(/^0+/, "");
+
   if (digits.length === 10) {
     return `91${digits}`;
   }
@@ -115,6 +142,7 @@ function normalizeIndianPhone(rawPhone) {
   }
   return "";
 }
+
 
 function openWhatsApp(phoneDigits = "") {
   const items = getItems();
