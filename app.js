@@ -6,6 +6,7 @@ import {
   getItems,
   loadCart,
   clearCart,
+  exportReceipt, 
 } from "./cart.js";
 
 const cartListEl = document.getElementById("cartList");
