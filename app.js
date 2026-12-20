@@ -102,19 +102,54 @@ if (clearBtn) {
   });
 }
 const whatsappBtn = document.getElementById("whatsappBtn");
+const phoneInput = document.getElementById("customerPhone");
+const sendToPhoneBtn = document.getElementById("sendToPhoneBtn");
+
+function normalizeIndianPhone(rawPhone) {
+  const digits = (rawPhone || "").replace(/\D/g, "");
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  if (digits.length >= 11 && digits.length <= 15) {
+    return digits;
+  }
+  return "";
+}
+
+function openWhatsApp(phoneDigits = "") {
+  const items = getItems();
+  if (items.length === 0) {
+    alert("ഷെയർ ചെയ്യാൻ കാർട്ടിൽ സാധനങ്ങളില്ല.");
+    return;
+  }
+
+  const receiptText = exportReceipt();
+  const encodedText = encodeURIComponent(receiptText);
+  const whatsappUrl = phoneDigits
+    ? `https://wa.me/${phoneDigits}?text=${encodedText}`
+    : `https://wa.me/?text=${encodedText}`;
+
+  const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    window.location.href = whatsappUrl;
+  }
+}
 
 if (whatsappBtn) {
   whatsappBtn.addEventListener("click", () => {
-    const items = getItems();
-    if (items.length === 0) {
-      alert("ഷെയർ ചെയ്യാൻ കാർട്ടിൽ സാധനങ്ങളില്ല.");
-      return;
-    }
-
-    const receiptText = exportReceipt();
-    const encodedText = encodeURIComponent(receiptText);
-    const whatsappUrl = `https://wa.me/?text=${encodedText}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    openWhatsApp();
   });
 }
 
+if (sendToPhoneBtn) {
+  sendToPhoneBtn.addEventListener("click", () => {
+    const cleanPhone = normalizeIndianPhone(phoneInput?.value);
+    if (!cleanPhone) {
+      alert("ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.");
+      phoneInput?.focus();
+      return;
+    }
+
+    openWhatsApp(cleanPhone);
+  });
+}
