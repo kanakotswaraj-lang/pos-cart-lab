@@ -101,3 +101,20 @@ if (clearBtn) {
     renderCart();
   });
 }
+const whatsappBtn = document.getElementById("whatsappBtn");
+
+if (whatsappBtn) {
+  whatsappBtn.addEventListener("click", () => {
+    const items = getItems();
+    if (items.length === 0) {
+      alert("ഷെയർ ചെയ്യാൻ കാർട്ടിൽ സാധനങ്ങളില്ല.");
+      return;
+    }
+
+    const receiptText = exportReceipt();
+    const encodedText = encodeURIComponent(receiptText);
+    const whatsappUrl = `https://wa.me/?text=${encodedText}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  });
+}
+
